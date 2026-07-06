@@ -3,113 +3,209 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RESET | 視覺調頻練習</title>
-    <meta name="description" content="給躁動大腦的可視化出口。透過神聖幾何與手勢互動，把注意力從混亂念頭帶回身體。">
-    
-    <!-- Google Fonts: Cinzel (更現代的襯線) + Lato (幾何感無襯線) + Noto Serif TC -->
+    <title>RESET | 畫一個圓，回到安靜</title>
+    <meta name="description" content="給躁動大腦的可視化出口。跟著緩慢旋轉的神聖幾何，用手指畫圓，把注意力從混亂念頭帶回身體。">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Lato:wght@400;700&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Lato:wght@400;700&family=Noto+Serif+TC:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <nav>
-        <div class="logo">RESET</div>
+        <div class="logo"><a href="index.html">RESET</a></div>
+        <div class="nav-links">
+            <a href="about.html" class="nav-link">理念</a>
+            <a href="#download" class="nav-btn">開始練習</a>
+        </div>
     </nav>
 
+    <!-- Hero：會呼吸的生命之花 -->
     <header class="hero">
+        <canvas id="hero-canvas" aria-hidden="true"></canvas>
         <div class="hero-content">
-            <h1 class="title">Release.<br>Receive.<br><span class="glow-text">Resonate</span>.</h1>
-            <p class="subtitle">Visual Tuning Practice</p>
-            <div class="separator"></div>
-            <p class="slogan">給躁動大腦的可視化出口。</p>
-            
+            <p class="overline">Visual Tuning Practice</p>
+            <h1 class="title">畫一個圓，<br>回到安靜。</h1>
+            <p class="hero-en">Release. Receive. Resonate.</p>
             <p class="description">
                 當「靜下心來」變成一種壓力，<br>
-                你需要的不只是休息，而是一個可以跟著走的動作。<br>
-                用手指畫圓，把注意力慢慢帶回身體。
+                你需要的不是更多提醒，而是一個可以跟著走的動作。
             </p>
-            
-            <a href="#" class="btn-primary">進入儀式 (Coming Soon)</a>
+            <a href="#download" class="btn-primary">App Store 即將上架</a>
+        </div>
+        <div class="scroll-hint" aria-hidden="true">
+            <span></span>
         </div>
     </header>
 
-    <section class="philosophy">
-        <p class="quote">"Chaos is just energy out of alignment."</p>
-        <p class="quote-sub">混亂，只是失焦的能量。</p>
+    <!-- 一句話 -->
+    <section class="philosophy reveal">
+        <p class="quote">混亂，只是失焦的能量。</p>
+        <p class="quote-sub">Chaos is just energy out of alignment.</p>
     </section>
 
-    <!-- Journey Section 重構：統一動作，分述心境 -->
-    <section class="journey">
-        <div class="step-card">
-            <div class="step-header">
-                <span class="step-num">PHASE 01</span>
-                <h3>Release</h3>
-                <span class="step-action">向左輕旋</span>
-            </div>
-            <p>
-                看見那些緊抓不放的念頭，具象化為混亂的幾何。這是一次徹底的 <span class="highlight-word">釋放</span>；或者在光的守護下，成為一次深度的 <span class="highlight-word">臣服</span>。
-            </p>
+    <!-- 三個階段 -->
+    <section class="journey-wrap">
+        <div class="section-header reveal">
+            <p class="overline">The Ritual</p>
+            <h2>三個階段，一條路</h2>
+            <p class="section-sub">全程只有一個動作：用手指畫圓。方向，就是語言。</p>
         </div>
 
-        <div class="step-card">
-            <div class="step-header">
-                <span class="step-num">PHASE 02</span>
-                <h3>Receive</h3>
-                <span class="step-action">向右轉動</span>
-            </div>
-            <p>
-                騰出空間後，能量自然回流。這不僅是讓內在秩序 <span class="highlight-word">復原</span>，更是對本源之光的 <span class="highlight-word">領受</span>。
-            </p>
-        </div>
-
-        <div class="step-card">
-            <div class="step-header">
-                <span class="step-num">PHASE 03</span>
-                <h3>Resonate</h3>
-                <span class="step-action">持續向右旋轉</span>
-            </div>
-            <p>
-                回到中心。不論是內在頻率的 <span class="highlight-word">共鳴</span>，還是與光的精確 <span class="highlight-word">校準</span>，都在這一刻達成合一。
-            </p>
-        </div>
-    </section>
-
-    <section class="mechanics">
-        <div class="mechanics-header">
-            <h2>雙重實相</h2>
-            <p>Dual Reality System</p>
-        </div>
-
-        <div class="mechanic-grid">
-            <div class="mechanic-item">
-                <h3>神聖之光</h3>
-                <span class="tag">Divine Light</span>
+        <div class="journey">
+            <div class="step-card reveal">
+                <div class="step-glyph" aria-hidden="true">↺</div>
+                <span class="step-num">Phase 01</span>
+                <h3>釋放 <em>Release</em></h3>
+                <p class="step-action">向左，逆時針</p>
                 <p>
-                    <strong>光關閉時</strong>，你是修復者。你靠著自覺的力量清理雜訊，重建內在秩序。<br><br>
-                    <strong>光開啟時</strong>，你是領受者。你被恆常的暖光包覆，敢於在混亂中臣服，並與本源對齊。
+                    像鬆開一個握太久的拳頭。那些緊抓不放的念頭，
+                    在畫面上具象成微微顫動的幾何——先看見它，再放開它。
                 </p>
             </div>
 
-            <div class="mechanic-item">
-                <h3>自由意志</h3>
-                <span class="tag">Free Will / Deep Dive</span>
+            <div class="step-card reveal">
+                <div class="step-glyph" aria-hidden="true">↻</div>
+                <span class="step-num">Phase 02</span>
+                <h3>復原 <em>Receive</em></h3>
+                <p class="step-action">向右，順時針</p>
                 <p>
-                    RESET 賦予你絕對的掌控權。在釋放階段，你可以選擇「向右旋轉」。<br><br>
-                    <strong>在自我修復模式下</strong>，這是自由意志的實驗：如實看見執著帶來的代價。<br>
-                    <strong>在靈性覺醒模式下</strong>，這是深度探索的勇氣：在光的護持下深入風暴核心，主動轉化混亂。<br><br>
-                    <strong>唯有看見，方能穿越。</strong>
+                    騰出空間之後，不用製造平靜——只要允許它進來。
+                    幾何從破碎慢慢回到秩序，你的手跟著畫面，一起回來。
+                </p>
+            </div>
+
+            <div class="step-card reveal">
+                <div class="step-glyph" aria-hidden="true">◉</div>
+                <span class="step-num">Phase 03</span>
+                <h3>共鳴 <em>Resonate</em></h3>
+                <p class="step-action">持續向右</p>
+                <p>
+                    一顆小小的光點沿著幾何外緣安靜巡行——那是你選的狀態，
+                    具象成看得見的頻率。轉著轉著，你和它就在同一個節奏上了。
                 </p>
             </div>
         </div>
+    </section>
+
+    <!-- 兩種語境 -->
+    <section class="contexts reveal">
+        <div class="section-header">
+            <p class="overline">Two Contexts</p>
+            <h2>同一條路，兩個出發點</h2>
+        </div>
+
+        <div class="context-grid">
+            <div class="context-item">
+                <h3>自我修復</h3>
+                <p class="context-path">釋放 → 復原 → 共鳴</p>
+                <p>
+                    從「我」出發。亂了的是我，把自己收拾回來的，也是我。
+                    一步一步，用自己的手，把自己帶回安靜。
+                </p>
+            </div>
+            <div class="context-item">
+                <h3>神聖連結</h3>
+                <p class="context-path">臣服 → 迎光 → 校準</p>
+                <p>
+                    從更大的地方出發。這裡沒有誰需要被修理——
+                    你只是讓開，讓本來就在的光進來，然後對準它。
+                </p>
+            </div>
+        </div>
+
+        <p class="context-key">
+            第一種，是你走向安靜；<br class="mobile-br">第二種，是你發現安靜一直都在。
+        </p>
+    </section>
+
+    <!-- 三種幾何 -->
+    <section class="geometries">
+        <div class="section-header reveal">
+            <p class="overline">Sacred Geometry</p>
+            <h2>三種幾何</h2>
+            <p class="section-sub">沒有哪個比較高級。哪個看著舒服，就用哪個。</p>
+        </div>
+
+        <div class="geo-grid">
+            <div class="geo-card geo-blue reveal">
+                <div class="geo-visual"><canvas id="geo-flower" aria-hidden="true"></canvas></div>
+                <h3>生命之花</h3>
+                <p>十九個圓環環相扣，古老的圓滿之形。適合想回到「本來就完整」的時候。</p>
+            </div>
+            <div class="geo-card geo-purple reveal">
+                <div class="geo-visual"><canvas id="geo-metatron" aria-hidden="true"></canvas></div>
+                <h3>麥達昶立方</h3>
+                <p>十三個圓、七十八條線，混沌中浮現的秩序。適合腦子很亂、需要結構感的時候。</p>
+                <span class="geo-tag">完整版</span>
+            </div>
+            <div class="geo-card geo-gold reveal">
+                <div class="geo-visual"><canvas id="geo-sri" aria-hidden="true"></canvas></div>
+                <h3>室利揚陀羅</h3>
+                <p>九個三角交織，向上與向下的能量在中心相遇成一個明點。適合想聚焦、收攝的時候。</p>
+                <span class="geo-tag">完整版</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 刻意的設計 -->
+    <section class="principles reveal">
+        <div class="section-header">
+            <p class="overline">By Design</p>
+            <h2>一些刻意的設計</h2>
+        </div>
+        <ul class="principle-list">
+            <li><strong>幾何永遠在緩慢自轉。</strong>它不等你開始，它一直都在——你只是加入它。</li>
+            <li><strong>畫面以每分鐘六次的節奏微微起伏，像呼吸。</strong>盯著它，你的呼吸常常不知不覺就慢了下來。</li>
+            <li><strong>全程無聲，只留下指尖輕微的觸覺回饋。</strong>安靜不是缺少什麼——安靜就是內容本身。</li>
+            <li><strong>不計分、不打卡、不提醒你「今天還沒冥想」。</strong>需要的時候打開，用完就走。</li>
+        </ul>
+    </section>
+
+    <!-- 免費與完整版 -->
+    <section class="pricing reveal" id="download">
+        <div class="section-header">
+            <p class="overline">Free &amp; Full</p>
+            <h2>路是免費的</h2>
+        </div>
+
+        <div class="pricing-grid">
+            <div class="price-card">
+                <h3>免費版</h3>
+                <p class="price-line">NT$0</p>
+                <ul>
+                    <li>完整三階段儀式</li>
+                    <li>生命之花</li>
+                    <li>兩種語境：自我修復／神聖連結</li>
+                </ul>
+            </div>
+            <div class="price-card price-full">
+                <h3>完整版</h3>
+                <p class="price-line">一次購買 · 永久使用</p>
+                <ul>
+                    <li>麥達昶立方、室利揚陀羅</li>
+                    <li>自訂意圖</li>
+                    <li>深度探索、定錨模式</li>
+                </ul>
+            </div>
+        </div>
+        <p class="pricing-note">沒有訂閱，沒有內購迷宮。就這一筆。</p>
+
+        <a href="#" class="btn-primary btn-cta">App Store 即將上架</a>
     </section>
 
     <footer class="footer">
         <div class="logo-small">RESET</div>
-        <p>Reset your mind. Reveal your origin.</p>
+        <p class="footer-tagline">Reset your mind. Reveal your origin.</p>
+        <div class="footer-links">
+            <a href="about.html">理念</a>
+            <span>·</span>
+            <a href="privacy.html">隱私權政策</a>
+        </div>
         <p class="copyright">&copy; 2026 RESET. All rights reserved.</p>
     </footer>
 
+    <script src="script.js"></script>
 </body>
 </html>
