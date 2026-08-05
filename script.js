@@ -236,6 +236,10 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
         targets.forEach(el => el.classList.add('visible'));
         return;
     }
+    // 只有真的要接手動畫時才加這個標記。CSS 的 .reveal 預設是可見的，
+    // 隱藏規則掛在 .js-reveal 底下——這樣 JS 沒跑（或整頁截圖）時，
+    // 內容仍然看得到，不會變成首頁以下一片空白。
+    document.documentElement.classList.add('js-reveal');
     const io = new IntersectionObserver(entries => {
         entries.forEach(e => {
             if (e.isIntersecting) {

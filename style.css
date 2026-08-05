@@ -18,9 +18,12 @@
     --geo-purple: #be8cff;
     --geo-gold: #f0be78;
 
-    --font-display: 'Cormorant Garamond', 'Noto Serif TC', serif;
-    --font-heading: 'Cormorant Garamond', 'Noto Serif TC', serif; /* privacy.html 沿用 */
-    --font-body: 'Noto Serif TC', serif;
+    /* 2026-08-05：中文全面改用 Noto Sans TC。
+       襯線中文在螢幕的小字級下筆畫容易糊在一起，中文筆畫本來就比拉丁字母密。
+       拉丁文維持 Cormorant Garamond——那行斜體英文很好看，沒有理由換。 */
+    --font-display: 'Cormorant Garamond', 'Noto Sans TC', serif;
+    --font-heading: 'Cormorant Garamond', 'Noto Sans TC', sans-serif; /* privacy.html 沿用 */
+    --font-body: 'Noto Sans TC', sans-serif;
     --font-ui: 'Lato', sans-serif;
 }
 
@@ -776,4 +779,79 @@ section { text-align: center; }
     .journey, .geo-grid, .pricing-grid, .context-grid { grid-template-columns: 1fr; }
     .context-item { padding-left: 20px; }
     .about-page { padding-top: 130px; }
+}
+
+/* ============================================================
+   2026-08-05 改版：可讀性與深淺分段
+   以覆蓋方式追加，不動上方既有規則（about.html / privacy.html 共用）。
+   ============================================================ */
+
+/* ── 1. 中文不加 letter-spacing ─────────────────────────
+   原本標題 6px、logo 8px、小標 3–5px，那是拉丁排版的習慣套到中文上。
+   中文本來就是等寬方塊，字距一拉開，詞的成組性被破壞，眼睛得逐字讀。
+   字距只留給拉丁文與全大寫標籤（.logo/.overline/.nav-links/.btn-primary）。 */
+.title,
+.section-title,
+.section-sub,
+.phase-title,
+.context-title,
+.geo-card h3,
+.plan-title,
+.principle-item,
+p, li {
+    letter-spacing: 0;
+}
+
+/* ── 2. 內文加重、放大 ───────────────────────────────
+   細襯線中文在小字級下筆畫會散掉——中文筆畫比拉丁字母密得多，
+   減重的代價大很多。300 → 400，1.02rem → 1.12rem。 */
+body { font-size: 1.12rem; line-height: 1.85; }
+.description,
+.context-desc,
+.geo-desc,
+.principle-item p,
+.plan li,
+p {
+    font-weight: 400;
+}
+.description { font-size: 1.08rem; }
+
+/* ── 3. 深淺分段：已撤回 ───────────────────────────
+   曾嘗試「hero 深色 → 閱讀區淺色」。失敗原因：原檔有大量規則把顏色寫死
+   （#ececec、rgba(255,255,255,…)）而非走變數，所以覆蓋 --text-color 對它們
+   無效——標題與卡片標題在淺底上變成白字，整段消失。要做淺色版必須先把 850 行
+   裡所有寫死的顏色收斂成變數，那是另一件工程。維持全深色。
+   保留 mark 的樣式，新段落有用到。 */
+mark {
+    background: rgba(229, 193, 93, 0.18);
+    color: inherit; padding: 0 3px; border-radius: 2px;
+}
+
+/* ── 4. reveal 預設可見 ─────────────────────────────
+   原本預設 opacity:0，靠 IntersectionObserver 加 .visible 才顯現。
+   JS 一旦沒跑（或整頁截圖），首頁以下全部空白。改成預設可見，
+   只有在 JS 確實接手（html.js-reveal）且使用者未要求減少動態時才隱藏。 */
+.reveal { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+    .js-reveal .reveal { opacity: 0; transform: translateY(26px); }
+    .js-reveal .reveal.visible { opacity: 1; transform: none; }
+}
+
+/* 新增區段：靈性繞道說明 */
+.bypass .section-body p { margin-bottom: 20px; }
+.bypass .section-note {
+    margin-top: 26px; padding-top: 20px;
+    border-top: 1px solid var(--line-color);
+    color: var(--text-color);
+}
+.bypass em { font-style: normal; color: var(--accent-color); }
+.two-ways .context-card { text-align: left; }
+
+/* 英文版導覽列比中文長（Philosophy + 中文 + Get the app），
+   窄螢幕會擠出去。360px 以下縮字距與內距。 */
+@media (max-width: 400px) {
+    nav { padding: 22px 16px; }
+    .nav-links { gap: 12px; font-size: 0.78rem; letter-spacing: 1px; }
+    .nav-btn { padding: 6px 13px; }
+    .logo a { letter-spacing: 5px; font-size: 0.9rem; }
 }
